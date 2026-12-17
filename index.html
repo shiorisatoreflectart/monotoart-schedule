@@ -279,7 +279,8 @@ dialog h2{margin:0;font-size:16px}
   SECTIONS.forEach(s => s.groups.forEach(g => g.rows.forEach(r => ROW[r.id] = {...r, group:g, sec:s.id})));
   // 行ごとのリンク（行の見出しの右に↗が出ます）。増やすときはここに { 行ID: 'URL' } を足してください
   const ROW_LINKS = {
-    'b-tegaki': 'https://docs.google.com/spreadsheets/d/1tseq6FcgWekBmgNWrD3eSWifA6U5kzOgTt6LaCC2vIM/edit'
+    'b-tegaki': 'https://docs.google.com/spreadsheets/d/1tseq6FcgWekBmgNWrD3eSWifA6U5kzOgTt6LaCC2vIM/edit',
+    'c-season': 'https://docs.google.com/spreadsheets/d/1KsXlPDgxtOxQe2nznJJmLXC5JVUrtYBSjCrf_XgFWm4/edit?gid=0#gid=0'
   };
   const SNS_CHILD = new Set(['sns-ig','sns-tt','sns-yt','sns-ad']);
   const STORE_REQ = new Set([...SNS_CHILD, 'line-all']);
