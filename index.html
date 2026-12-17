@@ -261,9 +261,9 @@ dialog h2{margin:0;font-size:16px}
     {id:'snsall', name:'SNS', groups:[{id:'snsall', name:'SNS', rows:[
       {id:'sns-all', name:'SNS総合', color:'snsall', cat:'sns', label:['SNS','SNS総合']},
       {id:'sns-ig', name:'Instagram', color:'sns', cat:'sns', label:['SNS','Instagram']},
-      {id:'sns-tt', name:'TikTok', color:'sns', cat:'sns', label:['SNS','TikTok']},
-      {id:'sns-yt', name:'YouTube', color:'sns', cat:'sns', label:['SNS','YouTube']},
-      {id:'sns-ad', name:'広告', color:'sns', cat:'sns', label:['SNS','広告']}]}]},
+      {id:'sns-tt', name:'TikTok', color:'sns', cat:'sns', hide:true, label:['SNS','TikTok']},
+      {id:'sns-yt', name:'YouTube', color:'sns', cat:'sns', hide:true, label:['SNS','YouTube']},
+      {id:'sns-ad', name:'広告', color:'sns', cat:'sns', hide:true, label:['SNS','広告']}]}]}, // 運用再開するときは hide:true を消してください
     {id:'line', name:'LINE', groups:[{id:'line', name:'LINE', rows:[
       {id:'line-all', name:'LINE', color:'line', cat:'line', label:['LINE','LINE']}]}]},
     {id:'brand', name:'ブランド', groups:[{id:'brand', name:'ブランド', rows:[
@@ -581,7 +581,7 @@ dialog h2{margin:0;font-size:16px}
       const rows = [];
       sec.groups.forEach(g => {
         if (g.store && state.stores.size && !state.stores.has(g.store)) return;
-        g.rows.forEach(r => { if (!state.hidden.has(r.cat)) rows.push({r, g}); });
+        g.rows.forEach(r => { if (!r.hide && !state.hidden.has(r.cat)) rows.push({r, g}); });
       });
       const items = [];
       rows.forEach(({r, g}) => evs.forEach(ev => {
@@ -685,7 +685,7 @@ dialog h2{margin:0;font-size:16px}
     SECTIONS.forEach(sec => {
       const groups = sec.groups
         .filter(g => !g.store || state.stores.size === 0 || state.stores.has(g.store))
-        .map(g => ({...g, rows: g.rows.filter(r => !state.hidden.has(r.cat))}))
+        .map(g => ({...g, rows: g.rows.filter(r => !r.hide && !state.hidden.has(r.cat))}))
         .filter(g => g.rows.length);
       if (!groups.length) return;
       const sh = document.createElement('div'); sh.className = 'section'; sh.style.width = (LABEL_W()+W) + 'px';
@@ -864,7 +864,7 @@ dialog h2{margin:0;font-size:16px}
     SECTIONS.forEach(sec => {
       const og = document.createElement('optgroup'); og.label = sec.name;
       if (sec.id === 'stores') sec.groups[0].rows.forEach(r => og.append(new Option(`店舗：${r.full || r.name}`, 'store:' + r.cat)));
-      else sec.groups.forEach(g => g.rows.forEach(r => { if (r.id !== 'sns-all') og.append(new Option(r.name, r.id)); }));
+      else sec.groups.forEach(g => g.rows.forEach(r => { if (r.id !== 'sns-all' && !r.hide) og.append(new Option(r.name, r.id)); }));
       sel.append(og);
     });
     sel.addEventListener('change', syncStoreBox);
